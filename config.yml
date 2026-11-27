@@ -1,0 +1,93 @@
+# RageSMP - settings
+max-rage: 5
+
+# Lowest Rage a player can have. It can never go below it.
+# A player already at this level loses nothing on death and drops no Rage Shard.
+min-rage: 1
+
+# Rage a brand-new player starts with (first join). Existing players keep their Rage.
+starting-rage: 3
+
+# Rage gained/lost
+kill-rage: 1
+death-rage-loss: 1
+
+# If the killer is already at max-rage at the moment of the kill, they gain nothing:
+# instead, a "Rage Shard" drops on the ground where the victim died
+# (only if the victim had more than min-rage).
+# Any player can pick it up and right-click it to gain overkill-drop-rage-amount Rage.
+overkill-drop-enabled: true
+overkill-drop-rage-amount: 1
+
+# If a player dies with no player killer (fall damage, mobs, lava...), the Rage they lost
+# drops as a Rage Shard where they died (only if they had more than min-rage).
+non-player-death-drop-enabled: true
+
+# ---------------------------------------------------------------------------
+# Passives per Rage level (every level keeps the passives of the levels below)
+#   Rage 1: nothing
+#   Rage 2: Speed I
+#   Rage 3: +1 heart
+#   Rage 4: your hits knock enemies back 15% harder
+#   Rage 5: Fire Aura (your sword sets enemies on fire)
+# ---------------------------------------------------------------------------
+
+# Rage 2+: Speed amplifier (0 = Speed I)
+speed-amplifier: 0
+
+# Extra hearts per level (1.0 = one full heart)
+extra-hearts:
+  0: 0.0
+  1: 0.0
+  2: 0.0
+  3: 1.0
+  4: 1.0
+  5: 1.0
+
+# Rage 5: seconds enemies burn after a sword hit (4 = Fire Aspect I, 0 = off)
+fire-aura-seconds: 4
+
+# Knockback you deal, per level (0.15 = your hits push enemies back 15% harder)
+knockback-bonus:
+  0: 0.0
+  1: 0.0
+  2: 0.0
+  3: 0.0
+  4: 0.15
+  5: 0.15
+
+# Extra damage percentage per level. None by default.
+damage-bonus:
+  0: 0.0
+  1: 0.0
+  2: 0.0
+  3: 0.0
+  4: 0.0
+  5: 0.0
+
+# ---------------------------------------------------------------------------
+# Ultimate (Rage 5)
+# Land ultimate-hits-required sword hits in a row without missing a swing to get "READY",
+# then sneak + right-click with a sword to activate it.
+# While active: purple particles surround you, your sword hits break shields,
+# and you gain Resistance.
+# ---------------------------------------------------------------------------
+ultimate-hits-required: 10
+ultimate-duration-seconds: 10
+
+# Resistance amplifier during the Ultimate (0 = Resistance I)
+ultimate-resistance-amplifier: 0
+
+# How long a shield broken by the Ultimate stays disabled, in seconds.
+shield-disable-seconds: 2
+
+# Also make every sword hit a critical during the Ultimate (off by default).
+ultimate-crits: false
+
+# ---------------------------------------------------------------------------
+# Blood Combo (disabled by default): after blood-combo-hits consecutive sword hits on the same
+# target, every following hit is a critical until you miss a swing.
+# ---------------------------------------------------------------------------
+blood-combo-enabled: false
+blood-combo-hits: 3
+critical-multiplier: 1.5

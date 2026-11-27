@@ -1,0 +1,57 @@
+# RageSMP
+
+A Rage-based PvP progression plugin for Paper 1.21.1.
+
+## Rage
+- New players start at Rage 3 (`starting-rage`), and Rage can never go below 1 (`min-rage`).
+- Kill: +1 Rage
+- Death: -1 Rage (nothing is lost at Rage 1)
+- Maximum: 5
+- If the killer is already at max Rage, they gain nothing: a **Rage Shard**
+  drops on the ground instead. Any player can pick it up and **right-click it**
+  to convert it into Rage. A victim already at Rage 1 drops no shard.
+- If a player dies without a player killer (fall damage, mobs, lava...), the Rage they
+  lose drops as a Rage Shard where they died. At Rage 1 nothing drops.
+- A Rage Shard can't be used while you're at max Rage: it stays in your inventory.
+- `/rage withdraw <amount>` converts your own Rage into physical shards
+  (never below Rage 1).
+- Every Rage gain or loss is shown in **bold purple in chat** (in addition to
+  the action bar).
+
+## Passives per level
+Every level keeps the passives of the levels below it.
+- **Rage 1**: nothing.
+- **Rage 2**: Speed I.
+- **Rage 3**: +1 heart.
+- **Rage 4**: your hits knock enemies back 15% harder.
+- **Rage 5**: Fire Aura - your sword hits set enemies on fire (4 seconds, `fire-aura-seconds`).
+
+## Ultimate (Rage 5)
+1. Land **10 sword hits in a row without missing a swing**. **READY** appears in
+   bold purple in chat. Your progress shows in the action bar (`ULTIMATE 4/10`).
+2. **Sneak + right-click with a sword** to activate it.
+3. For **10 seconds**, your sword hits **break shields** and you gain **Resistance I**.
+   Purple particles surround you so your opponent can see it is active.
+
+Dropping below Rage 5 (for example by dying) forfeits a READY Ultimate.
+The hit count, duration, Resistance level and more are configurable in `config.yml`.
+
+Blood Combo (crits after consecutive hits) still exists but is turned off by default:
+set `blood-combo-enabled: true` to bring it back, and `ultimate-crits: true` to make
+the Ultimate crit as well.
+
+Commands:
+- `/rage`
+- `/rage <player>`
+- `/rage withdraw <amount>`
+- `/setrage <player> <1-5>` (admin)
+
+## Build
+Compiling requires downloading the `paper-api` dependency from
+`repo.papermc.io`, so an internet connection is required.
+
+```
+./gradlew build
+```
+
+The compiled plugin will be at `build/libs/RageSMP-1.0.0.jar`.
